@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio Derecho</title>
+  <link rel="stylesheet" href="./styles.css?v=20260402-13" />
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>Estudio Derecho</h1>
+      <div class="hero-actions">
+        <a href="#areas">Civil y Procesal</a>
+        <a href="./quizz.html">Ir a Quizz</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="topnav">
+    <div class="wrap topnav-inner">
+      <a href="#areas">Areas</a>
+      <a href="./quizz.html">Quizz</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="areas" class="section alt">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2>Material separado por Civil y Procesal</h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Areas de estudio">
+          <button id="tab-civil" class="tab-button is-active" type="button" data-tab="civil" role="tab" aria-selected="true" aria-controls="panel-civil">
+            Civil
+          </button>
+          <button id="tab-procesal" class="tab-button" type="button" data-tab="procesal" role="tab" aria-selected="false" aria-controls="panel-procesal">
+            Procesal
+          </button>
+        </div>
+
+        <div id="panel-civil" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-civil">
+          <div id="civil-layout" class="area-layout"></div>
+        </div>
+
+        <div id="panel-procesal" class="tab-panel" role="tabpanel" aria-labelledby="tab-procesal">
+          <div id="procesal-layout" class="area-layout"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./data/study-data.js?v=20260402-13"></script>
+  <script src="./sections-map.js?v=20260402-13"></script>
+  <script src="./app.js?v=20260402-13"></script>
+</body>
+</html>

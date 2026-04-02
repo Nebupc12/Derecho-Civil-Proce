@@ -1,0 +1,242 @@
+:root {
+  --bg: #faf7f6;
+  --paper: rgba(250, 247, 246, 0.94);
+  --paper-soft: #e3ded7;
+  --ink: #333333;
+  --muted: #625e5a;
+  --line: #cbcac7;
+  --accent: #285570;
+  --shadow: 0 18px 36px rgba(51, 51, 51, 0.08);
+  --radius: 20px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(circle at top right, rgba(40, 85, 112, 0.1), transparent 24%),
+    radial-gradient(circle at left top, rgba(51, 51, 51, 0.05), transparent 22%),
+    linear-gradient(180deg, #faf7f6 0%, #e3ded7 100%);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+}
+
+.wrap {
+  width: min(1680px, calc(100% - 40px));
+  margin: 0 auto;
+}
+
+.page-hero {
+  padding: 30px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.hero-card {
+  margin-top: 18px;
+  padding: 12px 0 4px;
+}
+
+.hero-card h1,
+.content-block h2 {
+  margin: 0;
+  line-height: 1.08;
+}
+
+.hero-card h1 {
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  color: var(--accent);
+}
+
+.main-content {
+  padding: 22px 0 44px;
+}
+
+.content-grid {
+  display: grid;
+  gap: 22px;
+}
+
+.content-grid.has-sidebar {
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: start;
+}
+
+.content-sidebar {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  padding-right: 6px;
+}
+
+.content-main {
+  min-width: 0;
+}
+
+.content-block {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.content-block-pdf {
+  padding: 16px;
+}
+
+.article-pages {
+  display: grid;
+  gap: 28px;
+  justify-items: center;
+}
+
+.page-block,
+.pdf-page-card {
+  padding: 18px;
+  border: 1px solid var(--section-border, var(--line));
+  border-radius: 18px;
+  background: var(--section-bg, rgba(250, 247, 246, 0.96));
+  box-shadow: var(--shadow);
+  scroll-margin-top: 22px;
+}
+
+.page-topline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.page-label,
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--section-badge, var(--paper-soft));
+  color: var(--section-ink, var(--accent));
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.pdf-page-card {
+  margin: 0;
+  width: min(100%, 860px);
+}
+
+.toc-block h2 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+}
+
+.toc-list {
+  display: grid;
+  gap: 12px;
+}
+
+.toc-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: start;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--toc-border, var(--line));
+  background: var(--toc-bg, var(--paper));
+  text-decoration: none;
+}
+
+.toc-link span {
+  color: var(--ink);
+  line-height: 1.45;
+  min-width: 0;
+  font-size: 0.96rem;
+}
+
+.toc-link strong {
+  color: var(--toc-ink, var(--accent));
+  font-size: 0.84rem;
+  text-align: right;
+}
+
+.toc-link:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(51, 51, 51, 0.08);
+}
+
+.page-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: white;
+}
+
+.article-text {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  line-height: 1.54;
+  font-size: 0.97rem;
+  font-family: "Courier New", Courier, monospace;
+  color: var(--ink);
+}
+
+.not-found {
+  padding: 60px 0;
+}
+
+@media (max-width: 720px) {
+  .content-grid.has-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  .content-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding-right: 0;
+  }
+
+  .content-block,
+  .page-block,
+  .pdf-page-card {
+    padding: 18px;
+  }
+
+  .toc-link {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
